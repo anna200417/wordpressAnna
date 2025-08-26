@@ -1,0 +1,7 @@
+git:
+  url: https://github.com/anna200417/wordpressAnna.git
+  username: anna200417
+environments:
+  dev:
+    namespace: wordpressAnna
+    cluster: ""
