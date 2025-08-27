@@ -1,0 +1,18 @@
+replicaCount: 1
+
+image:
+  repository: bitnami/wordpress
+  tag: latest
+
+service:
+  type: ClusterIP
+  port: 80
+
+persistence:
+  enabled: true
+  size: 1Gi
+
+mariadb:
+  auth:
+    rootPassword: root123
+    password: Anna123
