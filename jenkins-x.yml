@@ -1,0 +1,34 @@
+name: ci-build
+
+pipelineConfig:
+  pipelines:
+    release:
+      pipeline:
+        stages:
+          - name: build
+            steps:
+              - name: Build Docker Image
+                sh: |
+                  docker build -t anna408/wordpress:latest .
+          - name: test
+            steps:
+              - name: Run Unit Tests
+                sh: |
+                  echo "Running tests..."
+                  # pytest, npm test ou mvn test selon ton app
+          - name: scan
+            steps:
+              - name: Security Scan with Trivy
+                sh: |
+                  trivy image anna408/wordpress:latest
+          - name: push
+            steps:
+              - name: Push to Docker Hub
+                sh: |
+                  echo $DOCKERHUB_PASS | docker login -u anna408 --password-stdin
+                  docker push anna408/wordpress:latest
+          - name: deploy-staging
+            steps:
+              - name: Deploy to Staging
+                sh: |
+                  kubectl apply -f k8s/staging/deployment.yaml
