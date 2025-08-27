@@ -1,0 +1,7 @@
+apiVersion: tekton.dev/v1beta1
+kind: PipelineRun
+metadata:
+  name: wordpressanna-pipelinerun
+spec:
+  pipelineRef:
+    name: wordpressanna-ci

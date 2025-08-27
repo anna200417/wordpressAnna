@@ -1,0 +1,34 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: wordpress-applicationset
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - cluster: dev
+            url: https://kubernetes.default.svc
+            path: k8s/dev
+          - cluster: staging
+            url: https://kubernetes.default.svc
+            path: k8s/staging
+          - cluster: prod
+            url: https://kubernetes.default.svc
+            path: k8s/prod
+  template:
+    metadata:
+      name: 'wordpress-{{cluster}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/anna200417/wordpressAnna.git
+        targetRevision: main
+        path: '{{path}}'
+      destination:
+        server: '{{url}}'
+        namespace: wordpress-{{cluster}}
+      syncPolicy:
+        automated:       # synchro auto
+          prune: true    # supprime les vieux objets
+          selfHeal: true # corrige si quelqu’un modifie à la main
